@@ -1,0 +1,11 @@
+{
+  "nombre": "Tommy Girl",
+  "marca": "Tommy Hilfiger",
+  "categoria": "mujer",
+  "precio": 22999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/1689249834_2108.jpg",
+  "disponible": true,
+  "destacado": false,
+  "orden": 220
+}

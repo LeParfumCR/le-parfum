@@ -1,0 +1,11 @@
+{
+  "nombre": "Set Guess Woman",
+  "marca": "Guess",
+  "categoria": "mujer",
+  "precio": 24999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/setguesswomen.webp",
+  "disponible": true,
+  "destacado": false,
+  "orden": 410
+}

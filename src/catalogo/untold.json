@@ -1,0 +1,11 @@
+{
+  "nombre": "Untold",
+  "marca": "Armaf",
+  "categoria": "unisex",
+  "precio": 26999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/perfume-armaf-club-de-nuit-untold.webp",
+  "disponible": true,
+  "destacado": false,
+  "orden": 510
+}

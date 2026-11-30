@@ -1,0 +1,11 @@
+{
+  "nombre": "Set DKNY Be Delicious",
+  "marca": "DKNY",
+  "categoria": "mujer",
+  "precio": 37999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/phpcrsmyo_252.webp",
+  "disponible": true,
+  "destacado": false,
+  "orden": 390
+}

@@ -1,0 +1,11 @@
+{
+  "nombre": "Set Icon Splendide",
+  "marca": "Antonio Banderas",
+  "categoria": "mujer",
+  "precio": 22999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/1cc28890575.jpg",
+  "disponible": true,
+  "destacado": false,
+  "orden": 500
+}

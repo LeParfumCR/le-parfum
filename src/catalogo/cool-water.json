@@ -1,0 +1,11 @@
+{
+  "nombre": "Set Cool Water",
+  "marca": "Davidoff",
+  "categoria": "hombre",
+  "precio": 24999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/3616303465186.jpg",
+  "disponible": true,
+  "destacado": false,
+  "orden": 650
+}

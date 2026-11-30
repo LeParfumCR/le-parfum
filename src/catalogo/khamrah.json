@@ -1,0 +1,11 @@
+{
+  "nombre": "Khamrah",
+  "marca": "Lattafa",
+  "categoria": "unisex",
+  "precio": 22999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/oip-5-.webp",
+  "disponible": true,
+  "destacado": false,
+  "orden": 560
+}

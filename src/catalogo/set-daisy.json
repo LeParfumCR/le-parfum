@@ -1,0 +1,11 @@
+{
+  "nombre": "Set Daisy",
+  "marca": "Marc Jacobs",
+  "categoria": "mujer",
+  "precio": 42999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/images.avif",
+  "disponible": true,
+  "destacado": false,
+  "orden": 420
+}

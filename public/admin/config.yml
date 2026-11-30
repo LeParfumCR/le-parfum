@@ -1,45 +1,134 @@
+# Panel de administración de Le Parfum (Decap CMS) — se abre en tudominio.com/admin
+# Cada perfume se guarda como un archivo propio en src/catalogo/. Al publicar, Netlify
+# reconstruye el sitio solo (1–2 minutos).
+
 backend:
   name: git-gateway
   branch: master
 
+locale: "es"
 publish_mode: simple
+site_url: "https://leparfum.cr"
+logo_url: "/images/logo.png"
 
 media_folder: "public/images/perfumes"
 public_folder: "/images/perfumes"
 
+# Las fotos se achican y convierten a WebP en tu navegador ANTES de subirlas.
+# Así no importa si bajas una foto de 3 MB de internet: al sitio llega liviana.
+media_processing:
+  enabled: true
+  format:
+    enabled: true
+    default: webp
+  quality: 82
+  strip_metadata: true
+  width: 1000
+
+# Los nombres de archivo y URLs se generan sin tildes ni espacios.
+slug:
+  encoding: "ascii"
+  clean_accents: true
+  sanitize_replacement: "-"
+
 collections:
   - name: "perfumes"
     label: "Perfumes"
+    label_singular: "Perfume"
+    description: "Cada tarjeta es un perfume del catálogo. Usa «Nuevo Perfume» para agregar uno."
+    folder: "src/catalogo"
+    create: true
+    delete: true
+    format: "json"
+    extension: "json"
+    identifier_field: "nombre"
+    # La URL del producto se arma sola: «Light Blue» + «mujer» → /producto/light-blue-mujer
+    slug: "{{fields.nombre}}-{{fields.categoria}}"
+    summary: "{{marca}} · {{nombre}} ({{categoria}}) — ₡{{precio}}"
+    sortable_fields:
+      - field: "orden"
+        label: "Orden en el catálogo"
+        default_sort: asc
+      - nombre
+      - marca
+      - precio
+    view_filters:
+      - { label: "Mujer", field: "categoria", pattern: "mujer" }
+      - { label: "Hombre", field: "categoria", pattern: "hombre" }
+      - { label: "Unisex", field: "categoria", pattern: "unisex" }
+      - { label: "Agotados", field: "disponible", pattern: false }
+      - { label: "Top ventas", field: "destacado", pattern: true }
+    view_groups:
+      - { label: "Marca", field: "marca" }
+      - { label: "Categoría", field: "categoria" }
+    fields:
+      - { label: "Nombre", name: "nombre", widget: "string", hint: "Tal como lo verá el cliente, ej. «Light Blue» o «Set Light Blue 3 piezas»" }
+      - { label: "Marca", name: "marca", widget: "string", hint: "Escríbela igual que en los demás perfumes (ej. «Dolce & Gabbana») para que se agrupen en el filtro de marcas" }
+      - label: "Categoría"
+        name: "categoria"
+        widget: "select"
+        default: "mujer"
+        options:
+          - { label: "Mujer", value: "mujer" }
+          - { label: "Hombre", value: "hombre" }
+          - { label: "Unisex", value: "unisex" }
+      - { label: "Foto", name: "imagen", widget: "image", hint: "Ideal: fondo blanco o transparente, botella centrada. Se optimiza sola al subirla." }
+      - { label: "Precio (₡)", name: "precio", widget: "number", value_type: "int", min: 1, hint: "Solo números, sin puntos ni símbolo: 34999" }
+      - label: "Precio anterior (₡) — solo si está en oferta"
+        name: "precioAnterior"
+        widget: "number"
+        value_type: "int"
+        required: false
+        hint: "Si lo llenas con un monto mayor al precio, se muestra tachado y aparece la etiqueta «Oferta». Déjalo vacío para quitar la oferta."
+      - { label: "Moneda", name: "moneda", widget: "select", options: ["CRC", "USD"], default: "CRC" }
+      - { label: "Disponible", name: "disponible", widget: "boolean", default: true, hint: "Apágalo cuando se agote: el perfume sigue visible pero marcado como «Agotado»." }
+      - { label: "Top ventas (aparece en el carrusel superior)", name: "destacado", widget: "boolean", default: false, hint: "Se muestran hasta 8, en el orden del catálogo." }
+      - label: "Etiqueta"
+        name: "badge"
+        widget: "select"
+        required: false
+        options:
+          - { label: "Más vendido", value: "mas-vendido" }
+          - { label: "Nuevo", value: "nuevo" }
+          - { label: "Exclusivo", value: "exclusivo" }
+          - { label: "Oferta", value: "oferta" }
+      - { label: "Presentación", name: "presentacion", widget: "string", required: false, hint: "ej. 100 ml · 200 ml · Set 3 piezas" }
+      - label: "Concentración"
+        name: "concentracion"
+        widget: "select"
+        required: false
+        options:
+          - "Eau de Toilette"
+          - "Eau de Parfum"
+          - "Parfum"
+          - "Elixir"
+          - "Eau de Cologne"
+          - "Body mist"
+          - "Set de regalo"
+      - { label: "Notas olfativas", name: "notas", widget: "string", required: false, hint: "ej. Limón siciliano, manzana, cedro" }
+      - { label: "Descripción", name: "descripcion", widget: "text", required: false, hint: "1 a 3 frases. Aparece en la página del producto y en Google." }
+      - { label: "Orden", name: "orden", widget: "number", value_type: "int", required: false, hint: "Número menor = aparece antes en el catálogo (ej. 5 para ponerlo de primero). Vacío = al final." }
+
+  - name: "ajustes"
+    label: "Ajustes del sitio"
+    editor:
+      preview: false
     files:
-      - name: "catalogo"
-        label: "Catálogo de perfumes"
-        file: "src/data/perfumes.json"
+      - name: "contacto"
+        label: "Contacto y redes sociales"
+        file: "src/data/config.json"
+        format: "json"
         fields:
-          - label: "Perfumes"
-            name: "perfumes"
-            widget: "list"
-            label_singular: "Perfume"
-            summary: "{{fields.nombre}} — {{fields.disponible}}"
-            fields:
-              - { label: "ID", name: "id", widget: "string", hint: "Identificador único, ej. 004" }
-              - { label: "Slug (para la URL)", name: "slug", widget: "string", hint: "ej. midnight-oud, sin espacios ni tildes" }
-              - { label: "Nombre", name: "nombre", widget: "string" }
-              - { label: "Marca", name: "marca", widget: "string", default: "Le Parfum" }
-              - { label: "Precio", name: "precio", widget: "number", value_type: "int" }
-              - { label: "Moneda", name: "moneda", widget: "select", options: ["CRC", "USD"], default: "CRC" }
-              - { label: "Imagen", name: "imagen", widget: "image" }
-              - { label: "Disponible", name: "disponible", widget: "boolean", default: true }
-              - label: "Categoría"
-                name: "categoria"
-                widget: "select"
-                options: ["hombre", "mujer", "unisex"]
-              - label: "Top ventas (aparece en el bloque superior)"
-                name: "destacado"
-                widget: "boolean"
-                default: false
-                hint: "Marca hasta 3. Si marcas más de 3, se muestran los primeros 3 en el orden del catálogo."
-              - label: "Insignia"
-                name: "badge"
-                widget: "select"
-                required: false
-                options: ["mas-vendido", "nuevo", "exclusivo"]
+          - { label: "WhatsApp (para los enlaces)", name: "whatsappNumber", widget: "string", hint: "Con código de país, sin + ni espacios: 50686110861" }
+          - { label: "WhatsApp (como se muestra)", name: "whatsappDisplay", widget: "string", hint: "ej. +506 8611 0861" }
+          - { label: "Dirección del sitio", name: "siteUrl", widget: "string", hint: "ej. https://leparfum.cr — se usa para Google y las vistas previas al compartir" }
+          - { label: "Correo", name: "email", widget: "string", required: false }
+          - { label: "Teléfono", name: "telefono", widget: "string", required: false }
+          - { label: "Dirección física", name: "direccion", widget: "string", required: false }
+          - { label: "Horario", name: "horario", widget: "string", required: false }
+          - { label: "Razón social", name: "razonSocial", widget: "string", required: false }
+          - { label: "Cédula jurídica", name: "cedulaJuridica", widget: "string", required: false }
+          - { label: "Instagram (URL)", name: "instagram", widget: "string", required: false }
+          - { label: "Facebook (URL)", name: "facebook", widget: "string", required: false }
+          - { label: "TikTok (URL)", name: "tiktok", widget: "string", required: false }
+          - { label: "Nota interna", name: "nota", widget: "hidden", required: false, default: "Contacto principal: WhatsApp Business (whatsappNumber). No se usa correo electrónico como canal de contacto." }

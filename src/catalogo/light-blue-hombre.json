@@ -1,0 +1,12 @@
+{
+  "nombre": "Light Blue",
+  "marca": "Dolce & Gabbana",
+  "categoria": "hombre",
+  "precio": 32999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/lightblue-hombre.png",
+  "disponible": true,
+  "destacado": true,
+  "badge": "mas-vendido",
+  "orden": 10
+}

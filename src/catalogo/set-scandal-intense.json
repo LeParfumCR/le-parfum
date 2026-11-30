@@ -1,0 +1,12 @@
+{
+  "nombre": "Set Scandal Intense",
+  "marca": "Jean Paul Gaultier",
+  "categoria": "hombre",
+  "precio": 44999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/scandal-pour-homme-intense___260212.webp",
+  "disponible": true,
+  "destacado": false,
+  "badge": "nuevo",
+  "orden": 90
+}

@@ -1,0 +1,11 @@
+{
+  "nombre": "L' Imperatrice",
+  "marca": "Dolce & Gabbana",
+  "categoria": "mujer",
+  "precio": 28999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/dolce_gabbana-l_imperatriceeaudetoilette100ml_79b89280-0c85-4128-bc7a-71a3de5552b8.webp",
+  "disponible": true,
+  "destacado": false,
+  "orden": 20
+}

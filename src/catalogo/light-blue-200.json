@@ -1,0 +1,11 @@
+{
+  "nombre": "Light Blue 200ml",
+  "marca": "Dolce & Gabbana",
+  "categoria": "hombre",
+  "precio": 39999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/lightblue-hombre.png",
+  "disponible": true,
+  "destacado": false,
+  "orden": 30
+}

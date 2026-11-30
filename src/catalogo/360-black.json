@@ -1,0 +1,11 @@
+{
+  "nombre": "360 Black",
+  "marca": "Perry Ellis",
+  "categoria": "hombre",
+  "precio": 22999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/360_black_1024x1024.webp",
+  "disponible": true,
+  "destacado": false,
+  "orden": 370
+}

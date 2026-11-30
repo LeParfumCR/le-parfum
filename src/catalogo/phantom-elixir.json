@@ -1,0 +1,11 @@
+{
+  "nombre": "Phantom Elixir",
+  "marca": "Paco Rabanne",
+  "categoria": "hombre",
+  "precio": 44999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/oip.webp",
+  "disponible": true,
+  "destacado": false,
+  "orden": 180
+}

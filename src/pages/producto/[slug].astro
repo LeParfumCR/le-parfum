@@ -4,30 +4,36 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import RelatedProducts from '../../components/RelatedProducts.astro';
 import RecentlyViewed from '../../components/RecentlyViewed.astro';
-import perfumesData from '../../data/perfumes.json';
 import config from '../../data/config.json';
+import { perfumes, badgeLabels, formatearPrecio, imagenOptimizada, srcsetOptimizado } from '../../utils/catalog';
 
 export function getStaticPaths() {
-  return perfumesData.perfumes.map((perfume) => ({
+  return perfumes.map((perfume) => ({
     params: { slug: perfume.slug },
     props: { perfume },
   }));
 }
 
 const { perfume } = Astro.props;
-const { nombre, marca, precio, moneda, imagen, disponible, badge } = perfume;
+const {
+  nombre, marca, precio, precioAnterior, moneda, imagen, disponible, badge,
+  presentacion, concentracion, notas, descripcion, categoria,
+} = perfume;
 
-const precioFormateado = new Intl.NumberFormat('es-CR', {
-  style: 'currency',
-  currency: moneda,
-  maximumFractionDigits: 0,
-}).format(precio);
+const precioFormateado = formatearPrecio(precio, moneda);
+const precioAnteriorFormateado = precioAnterior ? formatearPrecio(precioAnterior, moneda) : null;
+const ahorro = precioAnterior ? Math.round((1 - precio / precioAnterior) * 100) : 0;
+const etiqueta = badge && badgeLabels[badge] ? badgeLabels[badge] : precioAnterior ? 'Oferta' : null;
 
-const badgeLabels: Record<string, string> = {
-  'mas-vendido': 'Más vendido',
-  'nuevo': 'Nuevo',
-  'exclusivo': 'Exclusivo',
-};
+const categoriaLabel: Record<string, string> = { hombre: 'Hombre', mujer: 'Mujer', unisex: 'Unisex' };
+const detalles = [
+  ['Para', categoriaLabel[categoria]],
+  ['Presentación', presentacion],
+  ['Concentración', concentracion],
+  ['Notas', notas],
+].filter(([, v]) => v) as [string, string][];
+
+const imagenAbsoluta = new URL(imagen, config.siteUrl).href;
 
 const mensajeWhatsapp = encodeURIComponent(
   `Hola, me interesa el perfume ${nombre} (${marca}) que vi en la web.`
@@ -39,11 +45,13 @@ const schema = {
   '@type': 'Product',
   name: nombre,
   brand: { '@type': 'Brand', name: marca },
-  image: imagen,
+  image: imagenAbsoluta,
+  ...(descripcion ? { description: descripcion } : {}),
   offers: {
     '@type': 'Offer',
     priceCurrency: moneda,
     price: precio,
+    url: new URL(`/producto/${perfume.slug}`, config.siteUrl).href,
     availability: disponible
       ? 'https://schema.org/InStock'
       : 'https://schema.org/OutOfStock',
@@ -51,7 +59,7 @@ const schema = {
 };
 ---
 
-<Layout title={`${nombre} — ${marca}`} description={`${nombre} de ${marca}. ${precioFormateado}. Disponible en Le Parfum, Costa Rica.`} image={imagen}>
+<Layout title={`${nombre} — ${marca}`} description={descripcion ?? `${nombre} de ${marca}${presentacion ? ` ${presentacion}` : ''}. ${precioFormateado}. Original, con entrega en todo Costa Rica.`} image={imagen}>
   <Header />
 
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
@@ -61,20 +69,41 @@ const schema = {
 
     <div class="product">
       <div class="product__image-wrap">
-        <img src={imagen} alt={nombre} width="600" height="750" class="product__image skeleton" />
+        <img
+          src={imagenOptimizada(imagen, 800)}
+          srcset={srcsetOptimizado(imagen, [400, 800, 1200])}
+          sizes="(max-width: 800px) 92vw, 560px"
+          alt={`${nombre} — ${marca}`}
+          width="600"
+          height="600"
+          fetchpriority="high"
+          class="product__image skeleton"
+        />
         {!disponible && <span class="product__overlay">Agotado</span>}
-        {badge && badgeLabels[badge] && disponible && (
-          <span class="product__badge">{badgeLabels[badge]}</span>
-        )}
+        {etiqueta && disponible && <span class="product__badge">{etiqueta}</span>}
       </div>
 
       <div class="product__info">
         <p class="product__marca">{marca}</p>
         <h1 class="product__name">{nombre}</h1>
-        <p class="product__price">{precioFormateado}</p>
+        <p class="product__price">
+          {precioAnteriorFormateado && <s class="product__price-old">{precioAnteriorFormateado}</s>}
+          {precioFormateado}
+          {ahorro > 0 && <span class="product__save">−{ahorro}%</span>}
+        </p>
         <p class="product__stock" class:list={{ 'is-out': !disponible }}>
           {disponible ? 'Disponible' : 'Agotado por el momento'}
         </p>
+
+        {descripcion && <p class="product__desc">{descripcion}</p>}
+
+        {detalles.length > 0 && (
+          <dl class="product__details">
+            {detalles.map(([k, v]) => (
+              <div><dt>{k}</dt><dd>{v}</dd></div>
+            ))}
+          </dl>
+        )}
 
         {disponible ? (
           <div class="product__actions">
@@ -96,12 +125,17 @@ const schema = {
             </a>
           </div>
         ) : (
-          <button class="product__cta is-disabled" disabled>No disponible</button>
+          <div class="product__actions">
+            <button class="product__cta is-disabled" disabled>No disponible</button>
+            <a href={`https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(`Hola, ¿me avisan cuando vuelva a haber ${nombre} (${marca})?`)}`} class="product__secondary" target="_blank" rel="noopener noreferrer">
+              Avísame por WhatsApp cuando vuelva
+            </a>
+          </div>
         )}
       </div>
     </div>
 
-    <RelatedProducts actual={perfume} todos={perfumesData.perfumes} />
+    <RelatedProducts actual={perfume} todos={perfumes} />
     <RecentlyViewed excludeSlug={perfume.slug} />
   </main>
 
@@ -228,6 +262,53 @@ const schema = {
   .product__price {
     font-size: var(--text-xl);
     margin: 0 0 var(--space-sm);
+  }
+
+  .product__price-old {
+    margin-right: 0.5em;
+    color: var(--color-text-muted);
+    font-size: 0.75em;
+  }
+
+  .product__save {
+    margin-left: 0.6em;
+    font-size: var(--text-xs);
+    letter-spacing: 0.05em;
+    color: var(--color-accent-dark);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 0.2em 0.5em;
+    vertical-align: middle;
+  }
+
+  .product__desc {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    max-width: 52ch;
+    margin: 0 0 var(--space-md);
+  }
+
+  .product__details {
+    margin: 0 0 var(--space-lg);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .product__details div {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: var(--space-sm);
+    padding: 0.6em 0;
+    border-bottom: 1px solid var(--color-border);
+    font-size: var(--text-sm);
+  }
+
+  .product__details dt {
+    color: var(--color-text-muted);
+  }
+
+  .product__details dd {
+    margin: 0;
   }
 
   .product__stock {

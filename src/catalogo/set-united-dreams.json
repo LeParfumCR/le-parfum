@@ -1,0 +1,11 @@
+{
+  "nombre": "Set United Dreams",
+  "marca": "Benetton",
+  "categoria": "mujer",
+  "precio": 20999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/uniteddreamsloveyourself.webp",
+  "disponible": true,
+  "destacado": false,
+  "orden": 460
+}

@@ -1,0 +1,11 @@
+{
+  "nombre": "Happy Heart",
+  "marca": "Clinique",
+  "categoria": "mujer",
+  "precio": 25999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/r.jpg",
+  "disponible": true,
+  "destacado": false,
+  "orden": 230
+}

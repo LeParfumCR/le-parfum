@@ -1,0 +1,11 @@
+{
+  "nombre": "Tribe",
+  "marca": "Benetton",
+  "categoria": "hombre",
+  "precio": 20999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/perf10142.jpg",
+  "disponible": true,
+  "destacado": false,
+  "orden": 580
+}

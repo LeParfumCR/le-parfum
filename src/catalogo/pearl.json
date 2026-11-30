@@ -1,0 +1,12 @@
+{
+  "nombre": "Toy 2 Pearl",
+  "marca": "Moschino",
+  "categoria": "unisex",
+  "precio": 27999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/12586_1_cddcad92f6a64667a7b7589dfceae2e4.jpg",
+  "disponible": true,
+  "destacado": true,
+  "badge": "mas-vendido",
+  "orden": 110
+}

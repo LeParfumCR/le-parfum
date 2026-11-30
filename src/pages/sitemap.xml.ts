@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import config from '../data/config.json';
-import perfumesData from '../data/perfumes.json';
+import { perfumes } from '../utils/catalog';
 
 export const GET: APIRoute = () => {
   const siteUrl = config.siteUrl.replace(/\/$/, '');
@@ -14,7 +14,7 @@ export const GET: APIRoute = () => {
     '/privacidad',
   ];
 
-  const productPaths = perfumesData.perfumes.map((p) => `/producto/${p.slug}`);
+  const productPaths = perfumes.map((p) => `/producto/${p.slug}`);
 
   const urls = [...staticPaths, ...productPaths];
 

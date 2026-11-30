@@ -1,0 +1,11 @@
+{
+  "nombre": "Funny",
+  "marca": "Moschino",
+  "categoria": "mujer",
+  "precio": 24999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/b8d062eb-6c0f-450d-a980-7583f2a56114.6002a3bb51eccf5d16fc7dd229a8d928.webp",
+  "disponible": true,
+  "destacado": false,
+  "orden": 130
+}

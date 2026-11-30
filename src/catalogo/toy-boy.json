@@ -1,0 +1,11 @@
+{
+  "nombre": "Toy Boy",
+  "marca": "Moschino",
+  "categoria": "hombre",
+  "precio": 27999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/perfume-moschino-toy-boy-eau-de-parfum-hombre-100ml.jpg",
+  "disponible": true,
+  "destacado": false,
+  "orden": 120
+}

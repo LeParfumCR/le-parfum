@@ -1,0 +1,11 @@
+{
+  "nombre": "360 Red",
+  "marca": "Perry Ellis",
+  "categoria": "mujer",
+  "precio": 22999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/51f84ed3-9926-4785-b942-ac97e05aa62e.bf90353d1e490b96cb90d555d2f826bc.webp",
+  "disponible": true,
+  "destacado": false,
+  "orden": 350
+}

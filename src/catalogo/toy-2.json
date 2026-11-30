@@ -1,0 +1,11 @@
+{
+  "nombre": "Toy 2",
+  "marca": "Moschino",
+  "categoria": "mujer",
+  "precio": 27999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/00801100383930l.webp",
+  "disponible": true,
+  "destacado": false,
+  "orden": 140
+}

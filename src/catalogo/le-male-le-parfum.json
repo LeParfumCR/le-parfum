@@ -1,0 +1,11 @@
+{
+  "nombre": "Le Male Le Parfum",
+  "marca": "Jean Paul Gaultier",
+  "categoria": "hombre",
+  "precio": 44999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/2573367_jean-paul-gaultier-le-male-le-parfum-200ml.jpg",
+  "disponible": true,
+  "destacado": true,
+  "orden": 80
+}

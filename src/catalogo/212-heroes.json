@@ -1,0 +1,11 @@
+{
+  "nombre": "Set 212 Heroes",
+  "marca": "Carolina Herrera",
+  "categoria": "hombre",
+  "precio": 44999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/01pugch212heetms2090.jpg",
+  "disponible": true,
+  "destacado": false,
+  "orden": 680
+}

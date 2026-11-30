@@ -1,0 +1,11 @@
+{
+  "nombre": "Touch of Pink",
+  "marca": "Lacoste",
+  "categoria": "mujer",
+  "precio": 25999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/oip-1-.webp",
+  "disponible": true,
+  "destacado": false,
+  "orden": 270
+}

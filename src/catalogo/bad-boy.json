@@ -1,0 +1,12 @@
+{
+  "nombre": "Bad Boy",
+  "marca": "Carolina Herrera",
+  "categoria": "hombre",
+  "precio": 42999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/carolina-herrera-bad-boy-50ml_1024x1024.webp",
+  "disponible": true,
+  "destacado": true,
+  "badge": "mas-vendido",
+  "orden": 570
+}

@@ -1,0 +1,11 @@
+{
+  "nombre": "Set Cloud",
+  "marca": "Ariana Grande",
+  "categoria": "mujer",
+  "precio": 41999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/estuche-cloud_large.jpg",
+  "disponible": true,
+  "destacado": false,
+  "orden": 320
+}

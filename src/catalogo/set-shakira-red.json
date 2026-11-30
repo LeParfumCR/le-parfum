@@ -1,0 +1,11 @@
+{
+  "nombre": "Set Red Midnight",
+  "marca": "Shakira",
+  "categoria": "mujer",
+  "precio": 18999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/260786-800-auto.webp",
+  "disponible": true,
+  "destacado": false,
+  "orden": 470
+}

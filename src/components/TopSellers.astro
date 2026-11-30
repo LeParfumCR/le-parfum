@@ -1,4 +1,6 @@
 ---
+import { imagenOptimizada, srcsetOptimizado } from '../utils/catalog';
+
 interface Perfume {
   slug: string;
   nombre: string;
@@ -30,7 +32,7 @@ const items = perfumes.slice(0, 8);
         <a href={`/producto/${p.slug}`} class="top__card" role="listitem" data-index={i}>
           <span class="top__rank">N.º {i + 1}</span>
           <div class="top__image-wrap">
-            <img src={p.imagen} alt={p.nombre} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" width="360" height="450" class="skeleton" />
+            <img src={imagenOptimizada(p.imagen, 400)} srcset={srcsetOptimizado(p.imagen, [300, 400, 600])} sizes="(max-width: 900px) 60vw, 300px" alt={`${p.nombre} — ${p.marca}`} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" width="360" height="450" class="skeleton" />
             {!p.disponible && <span class="top__overlay">Agotado</span>}
           </div>
           <p class="top__name">{p.nombre}</p>

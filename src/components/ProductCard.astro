@@ -1,37 +1,53 @@
 ---
+import { badgeLabels, formatearPrecio, imagenOptimizada, srcsetOptimizado } from '../utils/catalog';
+
 interface Props {
   nombre: string;
   precio: number;
+  precioAnterior?: number;
   moneda: string;
   imagen: string;
   disponible: boolean;
   slug: string;
   marca: string;
+  categoria?: string;
   badge?: string | null;
+  /** Posición original en el catálogo; la usa el selector "Ordenar" para volver al orden curado. */
+  index?: number;
 }
 
-const { nombre, precio, moneda, imagen, disponible, slug, marca, badge } = Astro.props;
+const { nombre, precio, precioAnterior, moneda, imagen, disponible, slug, marca, categoria, badge, index } = Astro.props;
 
-const badgeLabels: Record<string, string> = {
-  'mas-vendido': 'Más vendido',
-  'nuevo': 'Nuevo',
-  'exclusivo': 'Exclusivo',
-};
-
-const precioFormateado = new Intl.NumberFormat('es-CR', {
-  style: 'currency',
-  currency: moneda,
-  maximumFractionDigits: 0,
-}).format(precio);
+const precioFormateado = formatearPrecio(precio, moneda);
+const precioAnteriorFormateado = precioAnterior ? formatearPrecio(precioAnterior, moneda) : null;
+const etiqueta = badge && badgeLabels[badge] ? badgeLabels[badge] : precioAnterior ? 'Oferta' : null;
 ---
 
-<a href={`/producto/${slug}`} class="card" class:list={{ 'is-unavailable': !disponible }} data-marca={marca} data-nombre={nombre}>
-  {badge && badgeLabels[badge] && (
-    <span class="card__badge">{badgeLabels[badge]}</span>
-  )}
+<a
+  href={`/producto/${slug}`}
+  class="card"
+  class:list={{ 'is-unavailable': !disponible }}
+  data-card
+  data-marca={marca}
+  data-nombre={nombre}
+  data-categoria={categoria}
+  data-precio={precio}
+  data-index={index}
+>
+  {etiqueta && <span class="card__badge">{etiqueta}</span>}
   <div class="card__image-wrap">
     <span class="card__waft" aria-hidden="true"></span>
-    <img src={imagen} alt={nombre} loading="lazy" decoding="async" width="400" height="400" class="card__image skeleton" />
+    <img
+      src={imagenOptimizada(imagen, 400)}
+      srcset={srcsetOptimizado(imagen, [240, 400, 600])}
+      sizes="(max-width: 540px) 45vw, (max-width: 900px) 30vw, 240px"
+      alt={`${nombre} — ${marca}`}
+      loading="lazy"
+      decoding="async"
+      width="400"
+      height="400"
+      class="card__image skeleton"
+    />
     {!disponible && <span class="card__overlay">Agotado</span>}
     {disponible && (
       <button
@@ -59,7 +75,10 @@ const precioFormateado = new Intl.NumberFormat('es-CR', {
   </div>
   <h3 class="card__name">{nombre}</h3>
   <p class="card__marca">{marca}</p>
-  <p class="card__price">{precioFormateado}</p>
+  <p class="card__price">
+    {precioAnteriorFormateado && <s class="card__price-old">{precioAnteriorFormateado}</s>}
+    {precioFormateado}
+  </p>
 </a>
 
 <script>
@@ -389,6 +408,11 @@ const precioFormateado = new Intl.NumberFormat('es-CR', {
     font-size: var(--text-sm);
     color: var(--color-text-muted);
     margin: 0;
+  }
+
+  .card__price-old {
+    margin-right: 0.4em;
+    opacity: 0.6;
   }
 
   @media (max-width: 900px) {

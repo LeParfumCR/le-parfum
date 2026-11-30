@@ -1,0 +1,11 @@
+{
+  "nombre": "Set Fantasy",
+  "marca": "Britney Spears",
+  "categoria": "mujer",
+  "precio": 29999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/fan100gs-fantasy-edp-100ml-spray-b-lotion-100ml_1.jpg",
+  "disponible": true,
+  "destacado": false,
+  "orden": 450
+}

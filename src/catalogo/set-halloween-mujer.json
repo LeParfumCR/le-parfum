@@ -1,0 +1,11 @@
+{
+  "nombre": "Set Halloween",
+  "marca": "Halloween",
+  "categoria": "mujer",
+  "precio": 27999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/8431754008745.webp",
+  "disponible": true,
+  "destacado": false,
+  "orden": 490
+}

@@ -1,0 +1,11 @@
+{
+  "nombre": "Heiress",
+  "marca": "Paris Hilton",
+  "categoria": "mujer",
+  "precio": 20999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/1683.webp",
+  "disponible": true,
+  "destacado": false,
+  "orden": 240
+}

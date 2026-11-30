@@ -1,0 +1,11 @@
+{
+  "nombre": "Hugo Man",
+  "marca": "Hugo Boss",
+  "categoria": "hombre",
+  "precio": 25999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/3614229823806_2.webp",
+  "disponible": true,
+  "destacado": false,
+  "orden": 540
+}

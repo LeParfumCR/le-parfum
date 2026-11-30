@@ -1,0 +1,11 @@
+{
+  "nombre": "360 White",
+  "marca": "Perry Ellis",
+  "categoria": "hombre",
+  "precio": 22999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/785d9942-39c1-4d9f-b9dd-7c7ebe01a9ab.62cada3f4d4e076d1340fb31ee16c59c.webp",
+  "disponible": true,
+  "destacado": false,
+  "orden": 360
+}

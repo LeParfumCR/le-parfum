@@ -1,0 +1,11 @@
+{
+  "nombre": "Set Acqua Di Gio",
+  "marca": "Giorgio Armani",
+  "categoria": "hombre",
+  "precio": 49999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/nm_4908740_100000_m.jpg",
+  "disponible": true,
+  "destacado": false,
+  "orden": 660
+}

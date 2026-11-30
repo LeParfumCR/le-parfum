@@ -1,0 +1,11 @@
+{
+  "nombre": "Set CK One",
+  "marca": "Calvin Klein",
+  "categoria": "unisex",
+  "precio": 32999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/w-800-h-800-fit-pad.webp",
+  "disponible": true,
+  "destacado": false,
+  "orden": 610
+}

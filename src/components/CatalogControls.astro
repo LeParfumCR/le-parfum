@@ -4,96 +4,171 @@ interface Props {
 }
 
 const { marcas } = Astro.props;
+
+const categorias = [
+  { value: 'all', label: 'Todos' },
+  { value: 'mujer', label: 'Mujer' },
+  { value: 'hombre', label: 'Hombre' },
+  { value: 'unisex', label: 'Unisex' },
+];
 ---
 
 <div class="controls" id="catalog-controls">
-  <div class="controls__search">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-      <circle cx="11" cy="11" r="7"/>
-      <path d="m21 21-4.3-4.3"/>
-    </svg>
-    <input
-      type="text"
-      id="search-input"
-      placeholder="Buscar por nombre o marca..."
-      aria-label="Buscar perfumes"
-      autocomplete="off"
-      inputmode="search"
-    />
+  <div class="controls__row">
+    <div class="controls__search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m21 21-4.3-4.3"/>
+      </svg>
+      <input
+        type="search"
+        id="search-input"
+        placeholder="Buscar por nombre o marca..."
+        aria-label="Buscar perfumes"
+        autocomplete="off"
+        inputmode="search"
+      />
+    </div>
+
+    <div class="controls__selects">
+      <label class="select">
+        <span class="visually-hidden">Filtrar por marca</span>
+        <select id="brand-select">
+          <option value="all">Todas las marcas</option>
+          {marcas.map((marca) => <option value={marca}>{marca}</option>)}
+        </select>
+      </label>
+
+      <label class="select">
+        <span class="visually-hidden">Ordenar</span>
+        <select id="sort-select">
+          <option value="destacados">Destacados</option>
+          <option value="precio-asc">Precio: menor a mayor</option>
+          <option value="precio-desc">Precio: mayor a menor</option>
+          <option value="nombre">Nombre A–Z</option>
+        </select>
+      </label>
+    </div>
   </div>
 
-  <div class="tabs-outer">
-    <div class="tabs" role="tablist" aria-label="Filtrar por marca">
-      <button class="tabs__btn is-active" data-filter="all" role="tab" aria-selected="true">Todos</button>
-      {marcas.map((marca) => (
-        <button class="tabs__btn" data-filter={marca} role="tab" aria-selected="false">{marca}</button>
-      ))}
-    </div>
+  <div class="tabs" role="tablist" aria-label="Filtrar por categoría">
+    {categorias.map((c, i) => (
+      <button
+        type="button"
+        class="tabs__btn"
+        class:list={{ 'is-active': i === 0 }}
+        data-categoria-filter={c.value}
+        role="tab"
+        aria-selected={i === 0 ? 'true' : 'false'}
+      >
+        {c.label}
+      </button>
+    ))}
+    <span class="tabs__count" id="results-count" aria-live="polite"></span>
   </div>
 </div>
 
 <p id="no-results" class="no-results" hidden>
-  No encontramos perfumes que coincidan. Prueba con otro nombre o marca.
+  No encontramos perfumes que coincidan. Prueba con otro nombre o marca,
+  o <a href="#" id="clear-filters">limpia los filtros</a>.
 </p>
 
 <script>
+  const grid = document.querySelector<HTMLElement>('#catalogo .grid');
   const searchInput = document.querySelector<HTMLInputElement>('#search-input');
-  const buttons = document.querySelectorAll<HTMLButtonElement>('.tabs__btn');
-  const cards = document.querySelectorAll<HTMLElement>('[data-marca]');
+  const brandSelect = document.querySelector<HTMLSelectElement>('#brand-select');
+  const sortSelect = document.querySelector<HTMLSelectElement>('#sort-select');
+  const catButtons = document.querySelectorAll<HTMLButtonElement>('[data-categoria-filter]');
   const noResults = document.querySelector<HTMLElement>('#no-results');
+  const count = document.querySelector<HTMLElement>('#results-count');
+  // Solo las tarjetas del catálogo (no las de "Top ventas" ni los botones de carrito)
+  const cards = grid ? Array.from(grid.querySelectorAll<HTMLElement>(':scope > [data-card]')) : [];
 
-  const state = { marca: 'all', query: '' };
+  const state = { categoria: 'all', marca: 'all', query: '', orden: 'destacados' };
 
   const normalize = (s: string) =>
-    s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+  function sortCards() {
+    if (!grid) return;
+    const num = (el: HTMLElement, k: string) => Number(el.dataset[k] ?? 0);
+    const sorted = [...cards].sort((a, b) => {
+      switch (state.orden) {
+        case 'precio-asc': return num(a, 'precio') - num(b, 'precio');
+        case 'precio-desc': return num(b, 'precio') - num(a, 'precio');
+        case 'nombre': return (a.dataset.nombre ?? '').localeCompare(b.dataset.nombre ?? '', 'es');
+        default: return num(a, 'index') - num(b, 'index');
+      }
+    });
+    sorted.forEach((card) => grid.appendChild(card));
+  }
+
+  function syncUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const set = (k: string, v: string, def: string) => (v && v !== def ? params.set(k, v) : params.delete(k));
+    set('categoria', state.categoria, 'all');
+    set('marca', state.marca, 'all');
+    set('orden', state.orden, 'destacados');
+    const qs = params.toString();
+    history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`);
+  }
 
   function applyFilters() {
     let visibleCount = 0;
-    let delayIndex = 0;
 
     cards.forEach((card) => {
-      const cardMarca = card.dataset.marca ?? '';
-      const cardNombre = card.dataset.nombre ?? '';
+      const marca = card.dataset.marca ?? '';
+      const nombre = card.dataset.nombre ?? '';
+      const categoria = card.dataset.categoria ?? '';
 
-      const matchesMarca = state.marca === 'all' || cardMarca === state.marca;
-      const matchesQuery =
-        state.query === '' ||
-        normalize(cardNombre).includes(state.query) ||
-        normalize(cardMarca).includes(state.query);
+      const visible =
+        (state.categoria === 'all' || categoria === state.categoria) &&
+        (state.marca === 'all' || marca === state.marca) &&
+        (state.query === '' ||
+          normalize(`${nombre} ${marca} ${categoria}`).includes(state.query));
 
-      const visible = matchesMarca && matchesQuery;
       card.style.display = visible ? '' : 'none';
 
-      // Reintroduce el stagger de entrada cada vez que cambia el filtro, no solo en el load inicial
+      // Reintroduce el stagger de entrada cada vez que cambia el filtro
       if (visible) {
-        card.style.setProperty('--reveal-delay', `${Math.min(delayIndex, 8) * 45}ms`);
+        card.style.setProperty('--reveal-delay', `${Math.min(visibleCount, 8) * 45}ms`);
         card.classList.remove('is-revealed');
         void card.offsetWidth;
         card.classList.add('is-revealed');
-        delayIndex++;
         visibleCount++;
       }
     });
 
-    if (noResults) {
-      noResults.hidden = visibleCount > 0;
-    }
+    if (noResults) noResults.hidden = visibleCount > 0;
+    if (count) count.textContent = `${visibleCount} ${visibleCount === 1 ? 'perfume' : 'perfumes'}`;
+    syncUrl();
   }
 
-  buttons.forEach((btn) => {
+  function setCategoria(value: string) {
+    state.categoria = value;
+    catButtons.forEach((b) => {
+      const active = b.dataset.categoriaFilter === value;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-selected', String(active));
+    });
+  }
+
+  catButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      state.marca = btn.dataset.filter ?? 'all';
-
-      buttons.forEach((b) => {
-        b.classList.toggle('is-active', b === btn);
-        b.setAttribute('aria-selected', String(b === btn));
-      });
-
-      // Centra el tab activo en la vista horizontal en móvil
-      btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-
+      setCategoria(btn.dataset.categoriaFilter ?? 'all');
       applyFilters();
     });
+  });
+
+  brandSelect?.addEventListener('change', () => {
+    state.marca = brandSelect.value;
+    applyFilters();
+  });
+
+  sortSelect?.addEventListener('change', () => {
+    state.orden = sortSelect.value;
+    sortCards();
+    applyFilters();
   });
 
   searchInput?.addEventListener('input', () => {
@@ -101,29 +176,41 @@ const { marcas } = Astro.props;
     applyFilters();
   });
 
-  // Marca visualmente cuando hay más tabs por descubrir hacia la derecha
-  const tabsOuter = document.querySelector<HTMLElement>('.tabs-outer');
-  const tabsEl = document.querySelector<HTMLElement>('.tabs');
+  document.querySelector('#clear-filters')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    state.query = '';
+    state.marca = 'all';
+    if (searchInput) searchInput.value = '';
+    if (brandSelect) brandSelect.value = 'all';
+    setCategoria('all');
+    applyFilters();
+  });
 
-  function updateScrollFade() {
-    if (!tabsOuter || !tabsEl) return;
-    const atEnd = Math.ceil(tabsEl.scrollLeft + tabsEl.clientWidth) >= tabsEl.scrollWidth;
-    const atStart = tabsEl.scrollLeft <= 0;
-    tabsOuter.classList.toggle('is-fade-end', !atEnd);
-    tabsOuter.classList.toggle('is-fade-start', !atStart);
+  // Permite compartir un link ya filtrado, ej. leparfum.cr/?categoria=mujer&marca=Moschino#catalogo
+  const params = new URLSearchParams(window.location.search);
+  const initialCat = params.get('categoria');
+  const initialMarca = params.get('marca');
+  const initialOrden = params.get('orden');
+  if (initialCat && [...catButtons].some((b) => b.dataset.categoriaFilter === initialCat)) setCategoria(initialCat);
+  if (initialMarca && brandSelect && [...brandSelect.options].some((o) => o.value === initialMarca)) {
+    brandSelect.value = initialMarca;
+    state.marca = initialMarca;
   }
-
-  tabsEl?.addEventListener('scroll', updateScrollFade, { passive: true });
-  updateScrollFade();
-  window.addEventListener('resize', updateScrollFade);
+  if (initialOrden && sortSelect && [...sortSelect.options].some((o) => o.value === initialOrden)) {
+    sortSelect.value = initialOrden;
+    state.orden = initialOrden;
+    sortCards();
+  }
+  if (initialCat || initialMarca || initialOrden) applyFilters();
+  else if (count) count.textContent = `${cards.length} perfumes`;
 </script>
 
 <style>
   .controls {
     display: flex;
     flex-direction: column;
-    gap: var(--space-md);
-    padding-bottom: var(--space-md);
+    gap: var(--space-sm);
+    padding-bottom: var(--space-sm);
     border-bottom: 1px solid var(--color-border);
     margin-bottom: var(--space-lg);
     position: sticky;
@@ -133,10 +220,19 @@ const { marcas } = Astro.props;
     padding-top: var(--space-sm);
   }
 
+  .controls__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
+
   .controls__search {
     display: flex;
     align-items: center;
     gap: var(--space-xs);
+    flex: 1 1 260px;
     max-width: 360px;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
@@ -165,50 +261,47 @@ const { marcas } = Astro.props;
     width: 100%;
   }
 
-  .tabs-outer {
-    position: relative;
-    margin-inline: calc(var(--space-md) * -1);
+  .controls__selects {
+    display: flex;
+    gap: var(--space-xs);
   }
 
-  /* Difumina el borde cuando hay más marcas fuera de la vista — insinúa "desliza" sin decirlo */
-  .tabs-outer::before,
-  .tabs-outer::after {
-    content: '';
+  .select select {
+    appearance: none;
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    color: var(--color-text);
+    background: var(--color-bg)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.5'/%3E%3C/svg%3E")
+      no-repeat right 0.9em center;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 0.7em 2.2em 0.7em 0.9em;
+    cursor: pointer;
+    max-width: 14rem;
+  }
+
+  .select select:focus-visible {
+    outline: none;
+    border-color: var(--color-accent-dark);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 25%, transparent);
+  }
+
+  .visually-hidden {
     position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 28px;
-    z-index: 1;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity var(--duration-fast) var(--ease-standard);
-  }
-
-  .tabs-outer::before {
-    left: 0;
-    background: linear-gradient(90deg, var(--color-bg), transparent);
-  }
-
-  .tabs-outer::after {
-    right: 0;
-    background: linear-gradient(270deg, var(--color-bg), transparent);
-  }
-
-  .tabs-outer.is-fade-start::before {
-    opacity: 1;
-  }
-
-  .tabs-outer.is-fade-end::after {
-    opacity: 1;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 
   .tabs {
     display: flex;
+    align-items: center;
     gap: var(--space-lg);
     overflow-x: auto;
-    scroll-snap-type: x proximity;
     scrollbar-width: none;
-    padding-inline: var(--space-md);
   }
 
   .tabs::-webkit-scrollbar {
@@ -226,7 +319,6 @@ const { marcas } = Astro.props;
     position: relative;
     transition: color var(--duration-fast) var(--ease-standard);
     white-space: nowrap;
-    scroll-snap-align: start;
   }
 
   .tabs__btn::after {
@@ -241,7 +333,8 @@ const { marcas } = Astro.props;
     transition: transform var(--duration-base) var(--ease-standard);
   }
 
-  .tabs__btn.is-active {
+  .tabs__btn.is-active,
+  .tabs__btn:hover {
     color: var(--color-text);
   }
 
@@ -249,12 +342,17 @@ const { marcas } = Astro.props;
     transform: scaleX(1);
   }
 
-  .tabs__btn:hover {
-    color: var(--color-text);
-  }
-
   .tabs__btn:active {
     transform: scale(0.96);
+  }
+
+  .tabs__count {
+    margin-left: auto;
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    white-space: nowrap;
   }
 
   .no-results {
@@ -263,15 +361,36 @@ const { marcas } = Astro.props;
     padding: var(--space-xl) 0;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .tabs {
-      scroll-behavior: auto;
-    }
+  .no-results a {
+    color: var(--color-text);
   }
 
   @media (max-width: 640px) {
+    /* En celular el bloque de filtros es alto: fijo ocuparía media pantalla */
+    .controls {
+      position: static;
+    }
+
     .controls__search {
       max-width: none;
+      flex-basis: 100%;
+    }
+
+    .controls__selects {
+      width: 100%;
+    }
+
+    .select {
+      flex: 1;
+    }
+
+    .select select {
+      width: 100%;
+      max-width: none;
+    }
+
+    .tabs {
+      gap: var(--space-md);
     }
   }
 </style>

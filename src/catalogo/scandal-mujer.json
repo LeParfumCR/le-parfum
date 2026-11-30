@@ -1,0 +1,11 @@
+{
+  "nombre": "Scandal EDP",
+  "marca": "Jean Paul Gaultier",
+  "categoria": "mujer",
+  "precio": 42999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/scandal-jean-paul-gaultier-eau-de-parfum-perfume-feminino-pyxm26e8ep.webp",
+  "disponible": true,
+  "destacado": false,
+  "orden": 100
+}

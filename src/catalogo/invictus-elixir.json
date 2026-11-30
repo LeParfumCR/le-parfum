@@ -1,0 +1,12 @@
+{
+  "nombre": "Invictus Elixir",
+  "marca": "Paco Rabanne",
+  "categoria": "hombre",
+  "precio": 49999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/hinvve__14864.jpg",
+  "disponible": true,
+  "destacado": true,
+  "badge": "mas-vendido",
+  "orden": 170
+}

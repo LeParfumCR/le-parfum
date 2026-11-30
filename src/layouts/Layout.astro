@@ -1,6 +1,7 @@
 ---
 import '../styles/tokens.css';
 import CartDrawer from '../components/CartDrawer.astro';
+import config from '../data/config.json';
 
 interface Props {
   title: string;
@@ -11,10 +12,15 @@ interface Props {
 const {
   title,
   description = 'Le Parfum — perfumería de lujo. Fragancias exclusivas, elegancia y calidad en cada detalle.',
-  image = '/images/og-default.jpg',
+  image = '/images/collage.png',
 } = Astro.props;
 
 const pageTitle = `${title} | Le Parfum`;
+
+// Redes sociales y WhatsApp exigen URLs absolutas para la vista previa al compartir un link.
+const siteUrl = config.siteUrl.replace(/\/$/, '');
+const imageUrl = new URL(image, siteUrl).href;
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
 ---
 
 <!doctype html>
@@ -40,11 +46,14 @@ const pageTitle = `${title} | Le Parfum`;
 
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
 
     <!-- Open Graph -->
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={image} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="Le Parfum" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_CR" />
 
@@ -52,6 +61,7 @@ const pageTitle = `${title} | Le Parfum`;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
 
     <!-- Tipografía -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -80,6 +90,9 @@ const pageTitle = `${title} | Le Parfum`;
       '@context': 'https://schema.org',
       '@type': 'Organization',
       name: 'Le Parfum',
+      url: siteUrl,
+      logo: `${siteUrl}/images/logo.png`,
+      sameAs: [config.instagram, config.facebook, config.tiktok].filter(Boolean),
       description,
     })} />
   </head>

@@ -1,0 +1,11 @@
+{
+  "nombre": "Tommy",
+  "marca": "Tommy Hilfiger",
+  "categoria": "hombre",
+  "precio": 22999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/tommy_hilfiger_tommy_edt_100ml.jpg",
+  "disponible": true,
+  "destacado": false,
+  "orden": 210
+}

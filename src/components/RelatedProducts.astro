@@ -1,18 +1,7 @@
 ---
 import ProductCard from './ProductCard.astro';
 
-interface Perfume {
-  id: string;
-  slug: string;
-  nombre: string;
-  marca: string;
-  precio: number;
-  moneda: string;
-  imagen: string;
-  disponible: boolean;
-  destacado?: boolean;
-  badge?: string | null;
-}
+import type { Perfume } from '../utils/catalog';
 
 interface Props {
   actual: Perfume;
@@ -21,10 +10,19 @@ interface Props {
 
 const { actual, todos } = Astro.props;
 
-// Prioriza misma marca; completa con el resto del catálogo si no alcanza.
-const mismaMarca = todos.filter((p) => p.slug !== actual.slug && p.marca === actual.marca);
-const otros = todos.filter((p) => p.slug !== actual.slug && p.marca !== actual.marca);
-const relacionados = [...mismaMarca, ...otros].slice(0, 4);
+// Prioriza misma marca y misma categoría (hombre/mujer/unisex), luego la misma categoría,
+// y solo al final el resto. Los agotados van al fondo para no recomendar lo que no se puede comprar.
+const puntaje = (p: Perfume) =>
+  (p.marca === actual.marca ? 2 : 0) +
+  (p.categoria === actual.categoria ? 1 : 0) +
+  (p.disponible ? 0.5 : 0);
+
+const relacionados = todos
+  .filter((p) => p.slug !== actual.slug)
+  .map((p, i) => ({ p, s: puntaje(p), i }))
+  .sort((a, b) => b.s - a.s || a.i - b.i)
+  .slice(0, 4)
+  .map(({ p }) => p);
 ---
 
 {relacionados.length > 0 && (

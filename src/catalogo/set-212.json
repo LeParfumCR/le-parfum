@@ -1,0 +1,11 @@
+{
+  "nombre": "Set 212 Men",
+  "marca": "Carolina Herrera",
+  "categoria": "hombre",
+  "precio": 43999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/r-1-.jpg",
+  "disponible": true,
+  "destacado": false,
+  "orden": 670
+}

@@ -1,5 +1,5 @@
 ---
-import perfumesData from '../data/perfumes.json';
+import { perfumes } from '../utils/catalog';
 
 interface Props {
   excludeSlug?: string;
@@ -12,7 +12,7 @@ const { excludeSlug } = Astro.props;
   class="recent"
   id="recently-viewed"
   aria-label="Vistos recientemente"
-  data-perfumes={JSON.stringify(perfumesData.perfumes)}
+  data-perfumes={JSON.stringify(perfumes.map(({ slug, nombre, marca, precio, moneda, imagen, disponible }) => ({ slug, nombre, marca, precio, moneda, imagen, disponible })))}
   data-exclude={excludeSlug ?? ''}
   hidden
 >

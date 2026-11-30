@@ -7,11 +7,9 @@ import Footer from '../components/Footer.astro';
 import TopSellers from '../components/TopSellers.astro';
 import CatalogControls from '../components/CatalogControls.astro';
 import ProductCard from '../components/ProductCard.astro';
-import data from '../data/perfumes.json';
+import { perfumes, marcas } from '../utils/catalog';
 
-const perfumes = data.perfumes;
 const topVentas = perfumes.filter((p) => p.destacado);
-const marcas = [...new Set(perfumes.map((p) => p.marca))];
 const featured = topVentas[0] ?? perfumes[0];
 ---
 
@@ -38,7 +36,7 @@ const featured = topVentas[0] ?? perfumes[0];
     </div>
     <CatalogControls marcas={marcas} />
     <section class="grid" aria-label="Catálogo de perfumes">
-      {perfumes.map((perfume) => <ProductCard {...perfume} />)}
+      {perfumes.map((perfume, i) => <ProductCard {...perfume} index={i} />)}
     </section>
   </main>
 

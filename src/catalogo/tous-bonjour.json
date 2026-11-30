@@ -1,0 +1,11 @@
+{
+  "nombre": "Bonjour Señorita",
+  "marca": "Tous",
+  "categoria": "mujer",
+  "precio": 24999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/e206e934-b18b-490c-a338-6e669414fd76.f759fddb8309b7d7776716853ea7e4fd.webp",
+  "disponible": true,
+  "destacado": false,
+  "orden": 250
+}

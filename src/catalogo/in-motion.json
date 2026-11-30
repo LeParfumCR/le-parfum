@@ -1,0 +1,11 @@
+{
+  "nombre": "In Motion",
+  "marca": "Hugo Boss",
+  "categoria": "hombre",
+  "precio": 23999,
+  "moneda": "CRC",
+  "imagen": "/images/perfumes/oip-4-.webp",
+  "disponible": true,
+  "destacado": false,
+  "orden": 690
+}
