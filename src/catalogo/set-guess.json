@@ -5,7 +5,7 @@
   "precio": 24999,
   "moneda": "CRC",
   "imagen": "/images/perfumes/setguesswomen.webp",
-  "disponible": true,
+  "disponible": false,
   "destacado": false,
   "orden": 410
 }

@@ -1,0 +1,11 @@
+{
+  "nombre": "Hugo XY",
+  "marca": "Hugo Boss",
+  "categoria": "hombre",
+  "precio": 18999,
+  "moneda": "CRC",
+  "disponible": true,
+  "destacado": false,
+  "concentracion": "Eau de Toilette",
+  "presentacion": "100 ml"
+}

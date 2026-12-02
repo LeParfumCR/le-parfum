@@ -5,7 +5,7 @@
   "precio": 27999,
   "moneda": "CRC",
   "imagen": "/images/perfumes/oip-2-.webp",
-  "disponible": true,
+  "disponible": false,
   "destacado": false,
   "orden": 400
 }

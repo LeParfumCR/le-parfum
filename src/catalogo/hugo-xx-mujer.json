@@ -1,0 +1,9 @@
+{
+  "nombre": "Hugo XX",
+  "marca": "Hugo Boss",
+  "categoria": "mujer",
+  "precio": 20999,
+  "moneda": "CRC",
+  "disponible": true,
+  "destacado": false
+}

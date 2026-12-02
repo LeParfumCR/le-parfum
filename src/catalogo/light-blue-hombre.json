@@ -5,7 +5,7 @@
   "precio": 32999,
   "moneda": "CRC",
   "imagen": "/images/perfumes/lightblue-hombre.png",
-  "disponible": true,
+  "disponible": false,
   "destacado": true,
   "badge": "mas-vendido",
   "orden": 10

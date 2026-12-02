@@ -1,0 +1,11 @@
+{
+  "nombre": "Muharib Alpha",
+  "marca": "Le Falconé",
+  "categoria": "hombre",
+  "precio": 21999,
+  "moneda": "CRC",
+  "disponible": true,
+  "destacado": false,
+  "concentracion": "Parfum",
+  "presentacion": "85 ml"
+}

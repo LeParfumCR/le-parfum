@@ -1,0 +1,11 @@
+{
+  "nombre": "Eros EDP",
+  "marca": "Versace",
+  "categoria": "hombre",
+  "precio": 47999,
+  "moneda": "CRC",
+  "disponible": true,
+  "destacado": false,
+  "concentracion": "Eau de Parfum",
+  "presentacion": "200 ml"
+}

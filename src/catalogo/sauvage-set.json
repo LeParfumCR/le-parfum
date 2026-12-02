@@ -5,7 +5,7 @@
   "precio": 78999,
   "moneda": "CRC",
   "imagen": "/images/perfumes/dior-sauvage-edp-100ml-2pc-set_1024x1024.webp",
-  "disponible": true,
+  "disponible": false,
   "destacado": true,
   "badge": "mas-vendido",
   "orden": 160

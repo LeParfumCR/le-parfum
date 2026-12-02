@@ -1,0 +1,11 @@
+{
+  "nombre": "Miracle",
+  "marca": "Lancôme",
+  "categoria": "mujer",
+  "precio": 42999,
+  "moneda": "CRC",
+  "disponible": true,
+  "destacado": false,
+  "concentracion": "Eau de Parfum",
+  "presentacion": "100 ml"
+}

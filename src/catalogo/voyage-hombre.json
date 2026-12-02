@@ -1,0 +1,11 @@
+{
+  "nombre": "Voyage",
+  "marca": "Nautica",
+  "categoria": "hombre",
+  "precio": 5999,
+  "moneda": "CRC",
+  "disponible": false,
+  "destacado": false,
+  "concentracion": "Eau de Toilette",
+  "presentacion": "100 ml"
+}

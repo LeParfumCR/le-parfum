@@ -1,0 +1,11 @@
+{
+  "nombre": "Y Eau de Parfum",
+  "marca": "Yves Saint Laurent",
+  "categoria": "hombre",
+  "precio": 57999,
+  "moneda": "CRC",
+  "disponible": true,
+  "destacado": false,
+  "concentracion": "Eau de Parfum",
+  "presentacion": "100 ml"
+}

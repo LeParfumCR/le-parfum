@@ -1,5 +1,5 @@
 {
-  "nombre": "Set CK One",
+  "nombre": "Set CK One 100 ml",
   "marca": "Calvin Klein",
   "categoria": "unisex",
   "precio": 32999,
@@ -7,5 +7,6 @@
   "imagen": "/images/perfumes/w-800-h-800-fit-pad.webp",
   "disponible": true,
   "destacado": false,
-  "orden": 610
+  "orden": 610,
+  "presentacion": "100 ml"
 }

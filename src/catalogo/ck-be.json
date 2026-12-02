@@ -2,10 +2,11 @@
   "nombre": "CK Be",
   "marca": "Calvin Klein",
   "categoria": "hombre",
-  "precio": 21999,
+  "precio": 23999,
   "moneda": "CRC",
   "imagen": "/images/perfumes/ck-be.jpg",
   "disponible": true,
   "destacado": false,
-  "orden": 200
+  "orden": 200,
+  "presentacion": "200 ml"
 }

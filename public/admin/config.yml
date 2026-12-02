@@ -72,7 +72,7 @@ collections:
           - { label: "Mujer", value: "mujer" }
           - { label: "Hombre", value: "hombre" }
           - { label: "Unisex", value: "unisex" }
-      - { label: "Foto", name: "imagen", widget: "image", hint: "Ideal: fondo blanco o transparente, botella centrada. Se optimiza sola al subirla." }
+      - { label: "Foto", name: "imagen", widget: "image", required: false, hint: "Ideal: fondo blanco o transparente, botella centrada. Se optimiza sola al subirla. Si aún no tienes foto, déjala vacía: se muestra «Foto próximamente»." }
       - { label: "Precio (₡)", name: "precio", widget: "number", value_type: "int", min: 1, hint: "Solo números, sin puntos ni símbolo: 34999" }
       - label: "Precio anterior (₡) — solo si está en oferta"
         name: "precioAnterior"

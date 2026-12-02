@@ -1,0 +1,11 @@
+{
+  "nombre": "Wave",
+  "marca": "Curve",
+  "categoria": "mujer",
+  "precio": 10999,
+  "moneda": "CRC",
+  "disponible": true,
+  "destacado": false,
+  "concentracion": "Eau de Toilette",
+  "presentacion": "100 ml"
+}

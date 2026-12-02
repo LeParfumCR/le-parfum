@@ -5,7 +5,7 @@
   "precio": 18999,
   "moneda": "CRC",
   "imagen": "/images/perfumes/260786-800-auto.webp",
-  "disponible": true,
+  "disponible": false,
   "destacado": false,
   "orden": 470
 }

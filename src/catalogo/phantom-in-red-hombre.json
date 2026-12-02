@@ -1,0 +1,11 @@
+{
+  "nombre": "Phantom in Red",
+  "marca": "Paco Rabanne",
+  "categoria": "hombre",
+  "precio": 47999,
+  "moneda": "CRC",
+  "disponible": true,
+  "destacado": false,
+  "concentracion": "Elixir",
+  "presentacion": "100 ml"
+}

@@ -5,7 +5,7 @@
   "precio": 44999,
   "moneda": "CRC",
   "imagen": "/images/perfumes/scandal-pour-homme-intense___260212.webp",
-  "disponible": true,
+  "disponible": false,
   "destacado": false,
   "badge": "nuevo",
   "orden": 90

@@ -5,7 +5,7 @@
   "precio": 44999,
   "moneda": "CRC",
   "imagen": "/images/perfumes/jean-paul-gaultier-le-male-ultra-intense-eau-de-toilette-75ml.jpg",
-  "disponible": true,
+  "disponible": false,
   "destacado": true,
   "badge": "mas-vendido",
   "orden": 70

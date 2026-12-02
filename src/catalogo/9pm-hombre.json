@@ -1,0 +1,11 @@
+{
+  "nombre": "9pm",
+  "marca": "Afnan",
+  "categoria": "hombre",
+  "precio": 21999,
+  "moneda": "CRC",
+  "disponible": true,
+  "destacado": false,
+  "concentracion": "Eau de Parfum",
+  "presentacion": "100 ml"
+}

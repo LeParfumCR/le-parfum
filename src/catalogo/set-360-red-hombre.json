@@ -1,0 +1,10 @@
+{
+  "nombre": "Set 360 Red",
+  "marca": "Perry Ellis",
+  "categoria": "hombre",
+  "precio": 27999,
+  "moneda": "CRC",
+  "disponible": true,
+  "destacado": false,
+  "concentracion": "Set de regalo"
+}

@@ -1,0 +1,11 @@
+{
+  "nombre": "Happy",
+  "marca": "Clinique",
+  "categoria": "mujer",
+  "precio": 23999,
+  "moneda": "CRC",
+  "disponible": true,
+  "destacado": false,
+  "concentracion": "Parfum",
+  "presentacion": "100 ml"
+}

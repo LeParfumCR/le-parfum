@@ -1,0 +1,11 @@
+{
+  "nombre": "Sunflowers",
+  "marca": "Elizabeth Arden",
+  "categoria": "mujer",
+  "precio": 8999,
+  "moneda": "CRC",
+  "disponible": true,
+  "destacado": false,
+  "concentracion": "Eau de Toilette",
+  "presentacion": "100 ml"
+}

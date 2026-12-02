@@ -1,0 +1,11 @@
+{
+  "nombre": "Yum Yum",
+  "marca": "Armaf",
+  "categoria": "mujer",
+  "precio": 27999,
+  "moneda": "CRC",
+  "disponible": true,
+  "destacado": false,
+  "concentracion": "Eau de Parfum",
+  "presentacion": "100 ml"
+}

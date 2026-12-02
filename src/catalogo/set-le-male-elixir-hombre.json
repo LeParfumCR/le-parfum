@@ -1,0 +1,10 @@
+{
+  "nombre": "Set Le Male Elixir",
+  "marca": "Jean Paul Gaultier",
+  "categoria": "hombre",
+  "precio": 52999,
+  "moneda": "CRC",
+  "disponible": true,
+  "destacado": false,
+  "concentracion": "Set de regalo"
+}

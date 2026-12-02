@@ -1,0 +1,11 @@
+{
+  "nombre": "I Love Love",
+  "marca": "Moschino",
+  "categoria": "mujer",
+  "precio": 23999,
+  "moneda": "CRC",
+  "disponible": true,
+  "destacado": false,
+  "concentracion": "Eau de Toilette",
+  "presentacion": "100 ml"
+}

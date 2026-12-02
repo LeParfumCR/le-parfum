@@ -15,6 +15,8 @@ export interface Perfume {
   precioAnterior?: number;
   moneda: string;
   imagen: string;
+  /** true cuando el perfume todavía no tiene foto y se muestra la imagen genérica. */
+  sinFoto: boolean;
   disponible: boolean;
   destacado: boolean;
   badge?: string | null;
@@ -24,6 +26,8 @@ export interface Perfume {
   descripcion?: string;
   orden?: number;
 }
+
+export const IMAGEN_SIN_FOTO = '/images/sin-foto.svg';
 
 type PerfumeArchivo = Partial<Omit<Perfume, 'slug'>>;
 
@@ -42,11 +46,12 @@ function normalizar(ruta: string, d: PerfumeArchivo): Perfume | null {
   const slug = ruta.split('/').pop()!.replace(/\.json$/, '');
   const nombre = texto(d.nombre);
   const precio = numero(d.precio);
-  const imagen = texto(d.imagen);
+  const imagenPropia = texto(d.imagen);
 
   // Un perfume a medio llenar no debe tumbar todo el sitio: se omite y se avisa en el build.
-  if (!nombre || !precio || !imagen) {
-    console.warn(`[catálogo] Se omitió "${slug}": le falta nombre, precio o imagen.`);
+  // La foto es opcional: sin ella se muestra una imagen genérica de "Foto próximamente".
+  if (!nombre || !precio) {
+    console.warn(`[catálogo] Se omitió "${slug}": le falta nombre o precio.`);
     return null;
   }
 
@@ -64,7 +69,8 @@ function normalizar(ruta: string, d: PerfumeArchivo): Perfume | null {
     precio,
     precioAnterior: precioAnterior && precioAnterior > precio ? precioAnterior : undefined,
     moneda: texto(d.moneda) || 'CRC',
-    imagen,
+    imagen: imagenPropia || IMAGEN_SIN_FOTO,
+    sinFoto: !imagenPropia,
     disponible: d.disponible !== false,
     destacado: d.destacado === true,
     badge: texto(d.badge) || null,
@@ -111,11 +117,11 @@ export const badgeLabels: Record<string, string> = {
  * En desarrollo local (npm run dev) ese servicio no existe, así que se usa la original.
  */
 export function imagenOptimizada(src: string, ancho: number) {
-  if (!import.meta.env.PROD || !src.startsWith('/')) return src;
+  if (!import.meta.env.PROD || !src.startsWith('/') || src.endsWith('.svg')) return src;
   return `/.netlify/images?url=${encodeURIComponent(src)}&w=${ancho}&q=75`;
 }
 
 export function srcsetOptimizado(src: string, anchos: number[]) {
-  if (!import.meta.env.PROD || !src.startsWith('/')) return undefined;
+  if (!import.meta.env.PROD || !src.startsWith('/') || src.endsWith('.svg')) return undefined;
   return anchos.map((w) => `${imagenOptimizada(src, w)} ${w}w`).join(', ');
 }

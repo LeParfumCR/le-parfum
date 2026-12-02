@@ -5,7 +5,7 @@
   "precio": 41999,
   "moneda": "CRC",
   "imagen": "/images/perfumes/4943330.avif",
-  "disponible": true,
+  "disponible": false,
   "destacado": false,
   "orden": 40
 }

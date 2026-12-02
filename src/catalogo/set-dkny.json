@@ -5,7 +5,7 @@
   "precio": 37999,
   "moneda": "CRC",
   "imagen": "/images/perfumes/phpcrsmyo_252.webp",
-  "disponible": true,
+  "disponible": false,
   "destacado": false,
   "orden": 390
 }

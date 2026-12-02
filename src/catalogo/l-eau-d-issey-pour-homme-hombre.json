@@ -1,0 +1,11 @@
+{
+  "nombre": "L'Eau d'Issey Pour Homme",
+  "marca": "Issey Miyake",
+  "categoria": "hombre",
+  "precio": 37999,
+  "moneda": "CRC",
+  "disponible": true,
+  "destacado": false,
+  "concentracion": "Eau de Toilette",
+  "presentacion": "200 ml"
+}

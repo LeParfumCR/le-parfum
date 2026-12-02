@@ -5,7 +5,7 @@
   "precio": 51999,
   "moneda": "CRC",
   "imagen": "/images/perfumes/oip-6-.webp",
-  "disponible": true,
+  "disponible": false,
   "destacado": true,
   "badge": "mas-vendido",
   "orden": 440

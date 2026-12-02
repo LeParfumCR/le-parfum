@@ -1,0 +1,10 @@
+{
+  "nombre": "Intenso",
+  "marca": "Dolce & Gabbana",
+  "categoria": "hombre",
+  "precio": 27999,
+  "moneda": "CRC",
+  "disponible": true,
+  "destacado": false,
+  "concentracion": "Eau de Parfum"
+}

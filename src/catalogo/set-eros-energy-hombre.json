@@ -1,0 +1,10 @@
+{
+  "nombre": "Set Eros Energy",
+  "marca": "Versace",
+  "categoria": "hombre",
+  "precio": 37999,
+  "moneda": "CRC",
+  "disponible": true,
+  "destacado": false,
+  "concentracion": "Set de regalo"
+}
