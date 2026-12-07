@@ -6,5 +6,6 @@
   "moneda": "CRC",
   "disponible": true,
   "destacado": false,
-  "concentracion": "Eau de Parfum"
+  "concentracion": "Eau de Parfum",
+  "imagen": "/images/perfumes/intenso-hombre.webp"
 }
