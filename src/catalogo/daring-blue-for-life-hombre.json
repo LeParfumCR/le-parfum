@@ -2,11 +2,11 @@
   "nombre": "Daring Blue for Life",
   "marca": "Maison Alhambra",
   "categoria": "hombre",
+  "imagen": "/images/perfumes/daring-blue-for-life-hombre.webp",
   "precio": 21999,
   "moneda": "CRC",
-  "disponible": true,
+  "disponible": false,
   "destacado": false,
-  "concentracion": "Eau de Parfum",
   "presentacion": "100 ml",
-  "imagen": "/images/perfumes/daring-blue-for-life-hombre.webp"
+  "concentracion": "Eau de Parfum"
 }
