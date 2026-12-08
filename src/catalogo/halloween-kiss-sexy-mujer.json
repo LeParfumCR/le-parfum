@@ -2,11 +2,11 @@
   "nombre": "Halloween Kiss Sexy",
   "marca": "Halloween",
   "categoria": "mujer",
+  "imagen": "/images/perfumes/halloween-kiss-sexy-mujer.webp",
   "precio": 13999,
   "moneda": "CRC",
-  "disponible": true,
+  "disponible": false,
   "destacado": false,
-  "concentracion": "Eau de Toilette",
   "presentacion": "100 ml",
-  "imagen": "/images/perfumes/halloween-kiss-sexy-mujer.webp"
+  "concentracion": "Eau de Toilette"
 }
