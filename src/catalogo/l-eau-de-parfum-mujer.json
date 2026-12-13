@@ -2,10 +2,10 @@
   "nombre": "L'Eau de Parfum",
   "marca": "Tous",
   "categoria": "mujer",
+  "imagen": "/images/perfumes/l-eau-de-parfum-mujer.webp",
   "precio": 27999,
   "moneda": "CRC",
-  "disponible": true,
+  "disponible": false,
   "destacado": false,
-  "concentracion": "Eau de Parfum",
-  "imagen": "/images/perfumes/l-eau-de-parfum-mujer.webp"
+  "concentracion": "Eau de Parfum"
 }
