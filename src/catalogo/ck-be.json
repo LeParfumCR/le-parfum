@@ -5,7 +5,7 @@
   "precio": 23999,
   "moneda": "CRC",
   "imagen": "/images/perfumes/ck-be.jpg",
-  "disponible": true,
+  "disponible": false,
   "destacado": false,
   "orden": 200,
   "presentacion": "200 ml"

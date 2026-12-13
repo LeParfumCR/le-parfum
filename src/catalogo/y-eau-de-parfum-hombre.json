@@ -4,7 +4,7 @@
   "categoria": "hombre",
   "precio": 57999,
   "moneda": "CRC",
-  "disponible": true,
+  "disponible": false,
   "destacado": false,
   "concentracion": "Eau de Parfum",
   "presentacion": "100 ml",

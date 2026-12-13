@@ -5,7 +5,7 @@
   "precio": 25999,
   "moneda": "CRC",
   "imagen": "/images/perfumes/3614229823806_2.webp",
-  "disponible": true,
+  "disponible": false,
   "destacado": false,
   "orden": 540,
   "presentacion": "125 ml"

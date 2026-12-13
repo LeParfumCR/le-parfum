@@ -5,7 +5,7 @@
   "precio": 34999,
   "moneda": "CRC",
   "imagen": "/images/perfumes/dolce_gabbana-lightblueeaudetoilette100ml_ec009fdb-2683-4b9e-8a83-60adb59bf44b.webp",
-  "disponible": true,
+  "disponible": false,
   "destacado": true,
   "badge": "mas-vendido",
   "orden": 50
