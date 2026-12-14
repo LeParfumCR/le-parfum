@@ -1,0 +1,12 @@
+{
+  "nombre": "Set Bad Boy",
+  "marca": "Carolina Herrera",
+  "categoria": "hombre",
+  "imagen": "/images/perfumes/42720337_x1.webp",
+  "precio": 52999,
+  "moneda": "CRC",
+  "disponible": true,
+  "destacado": true,
+  "badge": "mas-vendido",
+  "descripcion": "Set de 3 piezas"
+}
