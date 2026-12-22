@@ -1,0 +1,12 @@
+{
+  "nombre": "Bharara King",
+  "marca": "Bharara",
+  "categoria": "hombre",
+  "precio": 34999,
+  "moneda": "CRC",
+  "disponible": true,
+  "destacado": false,
+  "concentracion": "Eau de Parfum",
+  "presentacion": "200 ml",
+  "imagen": "/images/perfumes/bharara-king-hombre.webp"
+}
