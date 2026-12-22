@@ -4,7 +4,7 @@
   "categoria": "hombre",
   "precio": 27999,
   "moneda": "CRC",
-  "disponible": true,
+  "disponible": false,
   "destacado": false,
   "concentracion": "Set de regalo",
   "imagen": "/images/perfumes/set-360-red-hombre.webp"

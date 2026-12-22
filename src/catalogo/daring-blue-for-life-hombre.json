@@ -5,7 +5,7 @@
   "imagen": "/images/perfumes/daring-blue-for-life-hombre.webp",
   "precio": 21999,
   "moneda": "CRC",
-  "disponible": false,
+  "disponible": true,
   "destacado": false,
   "presentacion": "100 ml",
   "concentracion": "Eau de Parfum"

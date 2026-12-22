@@ -4,7 +4,7 @@
   "categoria": "mujer",
   "precio": 8999,
   "moneda": "CRC",
-  "disponible": true,
+  "disponible": false,
   "destacado": false,
   "concentracion": "Eau de Toilette",
   "presentacion": "100 ml",

@@ -5,7 +5,7 @@
   "precio": 23999,
   "moneda": "CRC",
   "imagen": "/images/perfumes/5bfcfd8vcbjy1rbnvevb2jkgl08pzlahjf4umz2p-1-.jpg",
-  "disponible": true,
+  "disponible": false,
   "destacado": false,
   "orden": 340
 }

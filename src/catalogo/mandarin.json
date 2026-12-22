@@ -5,7 +5,7 @@
   "precio": 18999,
   "moneda": "CRC",
   "imagen": "/images/perfumes/armaf-odyssey-mandarin-sky-100ml-eau-de-parfum-edp.webp",
-  "disponible": true,
+  "disponible": false,
   "destacado": false,
   "orden": 590
 }

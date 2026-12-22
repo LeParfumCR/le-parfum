@@ -5,7 +5,7 @@
   "precio": 15999,
   "moneda": "CRC",
   "imagen": "/images/perfumes/1683.webp",
-  "disponible": true,
+  "disponible": false,
   "destacado": false,
   "orden": 240
 }

@@ -4,7 +4,7 @@
   "categoria": "hombre",
   "precio": 47999,
   "moneda": "CRC",
-  "disponible": true,
+  "disponible": false,
   "destacado": false,
   "concentracion": "Elixir",
   "presentacion": "100 ml",

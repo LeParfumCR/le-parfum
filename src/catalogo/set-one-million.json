@@ -5,7 +5,7 @@
   "precio": 47999,
   "moneda": "CRC",
   "imagen": "/images/perfumes/1-million-travel-duo.jpg",
-  "disponible": true,
+  "disponible": false,
   "destacado": false,
   "orden": 190
 }

@@ -1,0 +1,12 @@
+{
+  "nombre": "Stallion 53",
+  "marca": "Emper",
+  "categoria": "hombre",
+  "precio": 15999,
+  "moneda": "CRC",
+  "disponible": true,
+  "destacado": false,
+  "concentracion": "Eau de Parfum",
+  "presentacion": "100 ml",
+  "imagen": "/images/perfumes/stallion-53-hombre.webp"
+}

@@ -5,7 +5,7 @@
   "precio": 32999,
   "moneda": "CRC",
   "imagen": "/images/perfumes/w-800-h-800-fit-pad.webp",
-  "disponible": true,
+  "disponible": false,
   "destacado": false,
   "orden": 610,
   "presentacion": "100 ml"

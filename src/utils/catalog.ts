@@ -82,14 +82,14 @@ function normalizar(ruta: string, d: PerfumeArchivo): Perfume | null {
   };
 }
 
-/** Catálogo completo, ordenado por el campo "orden" (los que no lo tienen van al final, por nombre). */
+/** Catálogo completo: primero los disponibles y al final los agotados; dentro de cada grupo, por el campo "orden" (los que no lo tienen van al final, por nombre). */
 export const perfumes: Perfume[] = Object.entries(archivos)
   .map(([ruta, datos]) => normalizar(ruta, datos))
   .filter((p): p is Perfume => p !== null)
   .sort((a, b) => {
     const oa = a.orden ?? Number.MAX_SAFE_INTEGER;
     const ob = b.orden ?? Number.MAX_SAFE_INTEGER;
-    return oa - ob || a.nombre.localeCompare(b.nombre, 'es');
+    return Number(b.disponible) - Number(a.disponible) || oa - ob || a.nombre.localeCompare(b.nombre, 'es');
   });
 
 export const marcas: string[] = [...new Set(perfumes.map((p) => p.marca))].sort((a, b) =>

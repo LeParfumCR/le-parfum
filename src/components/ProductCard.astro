@@ -33,6 +33,7 @@ const etiqueta = badge && badgeLabels[badge] ? badgeLabels[badge] : precioAnteri
   data-categoria={categoria}
   data-precio={precio}
   data-index={index}
+  data-disponible={disponible ? '1' : '0'}
 >
   {etiqueta && <span class="card__badge">{etiqueta}</span>}
   <div class="card__image-wrap">

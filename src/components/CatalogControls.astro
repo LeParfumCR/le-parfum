@@ -93,6 +93,9 @@ const categorias = [
     if (!grid) return;
     const num = (el: HTMLElement, k: string) => Number(el.dataset[k] ?? 0);
     const sorted = [...cards].sort((a, b) => {
+      // Los agotados siempre van al final, con cualquier orden elegido.
+      const disp = num(b, 'disponible') - num(a, 'disponible');
+      if (disp) return disp;
       switch (state.orden) {
         case 'precio-asc': return num(a, 'precio') - num(b, 'precio');
         case 'precio-desc': return num(b, 'precio') - num(a, 'precio');

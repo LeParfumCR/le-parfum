@@ -5,7 +5,7 @@
   "precio": 41999,
   "moneda": "CRC",
   "imagen": "/images/perfumes/estuche-cloud_large.jpg",
-  "disponible": true,
+  "disponible": false,
   "destacado": false,
   "orden": 320
 }

@@ -5,7 +5,7 @@
   "precio": 18999,
   "moneda": "CRC",
   "imagen": "/images/perfumes/armaf-odyssey-limoni-fresh-edition-apa-de-parfum-unisex-100-ml-400x517.webp",
-  "disponible": true,
+  "disponible": false,
   "destacado": false,
   "orden": 600
 }
